@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/loq/Downloads/preview.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Attendance Tracker</title>
+
+<link href="./web Attendance Tracker final_files/css2" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--bg:#f5f1ea;
+--sage:#6f7d6a;
+--beige:#d9cbb8;
+--text:#2d2d2d;
+--muted:#7b7b7b;
+--glass:rgba(255,255,255,.55);
+--danger:#9c3030;
+--safe:#436141;
+}
+
+body{
+font-family:Inter,sans-serif;
+background:var(--bg);
+color:var(--text);
+min-height:100vh;
+overflow-x:hidden;
+position:relative;
+}
+
+body:before,body:after{
+content:'';
+position:fixed;
+border-radius:50%;
+filter:blur(90px);
+z-index:-1;
+}
+
+body:before{
+width:450px;
+height:450px;
+background:var(--beige);
+top:-180px;
+right:-120px;
+opacity:.5;
+}
+
+body:after{
+width:350px;
+height:350px;
+background:#bcc7b7;
+bottom:-150px;
+left:-100px;
+opacity:.35;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:50px 20px;
+}
+
+.hero{
+margin-bottom:40px;
+}
+
+.hero h1{
+font-family:"Cormorant Garamond",serif;
+font-size:clamp(3rem,8vw,6rem);
+line-height:.9;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:550px;
+line-height:1.7;
+color:var(--muted);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin:35px 0;
+}
+
+.card,.panel{
+background:var(--glass);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.4);
+border-radius:28px;
+padding:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.05);
+transition:.3s;
+}
+
+.card:hover,.panel:hover{
+transform:translateY(-4px);
+}
+
+.card h3{
+font-size:.9rem;
+color:var(--muted);
+margin-bottom:10px;
+}
+
+.card h1{
+font-size:2rem;
+}
+
+.panel h2{
+font-family:"Cormorant Garamond",serif;
+font-size:2rem;
+margin-bottom:25px;
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-bottom:8px;
+font-size:.9rem;
+color:var(--muted);
+}
+
+input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.5);
+font-size:1rem;
+}
+
+input:focus{
+outline:none;
+border:1px solid var(--sage);
+}
+
+.btns{
+display:flex;
+gap:15px;
+margin-top:25px;
+flex-wrap:wrap;
+}
+
+button{
+border:none;
+padding:14px 24px;
+border-radius:999px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.btn1{
+background:var(--sage);
+color:#fff;
+}
+
+.btn2{
+background:#fff;
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+.result{
+display:none;
+margin-top:30px;
+padding-top:25px;
+border-top:1px solid rgba(0,0,0,.08);
+}
+
+.show{
+display:block;
+}
+
+.percent{
+font-size:4rem;
+font-family:"Cormorant Garamond",serif;
+color:var(--sage);
+}
+
+.status{
+display:inline-block;
+padding:10px 18px;
+border-radius:999px;
+margin:15px 0 25px;
+font-size:.9rem;
+font-weight:600;
+}
+
+.safe{
+background:#dfe9dc;
+color:var(--safe);
+}
+
+.danger{
+background:#f6dada;
+color:var(--danger);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:18px;
+}
+
+.stat{
+background:rgba(255,255,255,.45);
+padding:20px;
+border-radius:20px;
+text-align:center;
+}
+
+.stat h2{
+font-size:1.8rem;
+margin-bottom:5px;
+}
+
+.stat p{
+font-size:.85rem;
+color:var(--muted);
+}
+
+@media(max-width:700px){
+.hero h1{font-size:4rem}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+<h1>Attendance,<br>beautifully tracked.</h1>
+<p>Track attendance, monitor statistics and predict your academic progress effortlessly.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Overall Attendance</h3>
+<h1 id="overall">44.0%</h1>
+</div>
+
+<div class="card">
+<h3>Classes Attended</h3>
+<h1 id="attendedCard">22</h1>
+</div>
+
+<div class="card">
+<h3>Classes Missed</h3>
+<h1 id="missedCard">28</h1>
+</div>
+
+<div class="card">
+<h3>Safe Bunks</h3>
+<h1 id="safeCard">0</h1>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h2>Calculate Attendance</h2>
+
+<div class="input-group">
+<label>Total Classes</label>
+<input type="number" id="total" placeholder="e.g. 60">
+</div>
+
+<div class="input-group">
+<label>Classes Attended</label>
+<input type="number" id="attended" placeholder="e.g. 48">
+</div>
+
+<div class="btns">
+<button class="btn1" onclick="calc()">Calculate</button>
+<button class="btn2" onclick="resetData()">Reset</button>
+</div>
+
+<div class="result show" id="result">
+
+<div class="percent" id="percent">44.0%</div>
+
+<div class="status danger" id="status">✕ Critical</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2 id="s1">22</h2>
+<p>Attended</p>
+</div>
+
+<div class="stat">
+<h2 id="s2">28</h2>
+<p>Missed</p>
+</div>
+
+<div class="stat">
+<h2 id="s3">0</h2>
+<p>Can Skip</p>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+<script>
+
+function calc(){
+
+let t=Number(document.getElementById("total").value);
+let a=Number(document.getElementById("attended").value);
+
+if(!t || a>t){
+alert("Enter valid values");
+return;
+}
+
+let p=(a/t)*100;
+let m=t-a;
+let c=Math.max(0,Math.floor(a/0.75)-t);
+
+document.getElementById("overall").innerHTML=p.toFixed(1)+"%";
+document.getElementById("attendedCard").innerHTML=a;
+document.getElementById("missedCard").innerHTML=m;
+document.getElementById("safeCard").innerHTML=c;
+
+document.getElementById("percent").innerHTML=p.toFixed(1)+"%";
+document.getElementById("s1").innerHTML=a;
+document.getElementById("s2").innerHTML=m;
+document.getElementById("s3").innerHTML=c;
+
+let status=document.getElementById("status");
+
+if(p>=75){
+status.innerHTML="✓ Safe Zone";
+status.className="status safe";
+}
+else{
+status.innerHTML="✕ Critical";
+status.className="status danger";
+}
+
+document.getElementById("result").classList.add("show");
+}
+
+function resetData(){
+
+document.getElementById("total").value="";
+document.getElementById("attended").value="";
+
+document.getElementById("overall").innerHTML="0%";
+document.getElementById("attendedCard").innerHTML="0";
+document.getElementById("missedCard").innerHTML="0";
+document.getElementById("safeCard").innerHTML="0";
+
+document.getElementById("percent").innerHTML="0%";
+document.getElementById("s1").innerHTML="0";
+document.getElementById("s2").innerHTML="0";
+document.getElementById("s3").innerHTML="0";
+
+document.getElementById("status").innerHTML="✓ Safe Zone";
+document.getElementById("status").className="status safe";
+
+document.getElementById("result").classList.remove("show");
+}
+
+window.onload=resetData;
+
+</script>
+
+
+</body></html>
